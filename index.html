@@ -6,14 +6,15 @@
 <title>SUNO//FORGE — MP3 to Prompt Studio</title>
 <style>
 :root{--bg:#090a0f;--panel:#11131d;--panel2:#171a27;--line:#292d40;--text:#f2f3fa;--muted:#9ba1b7;--cyan:#7dff4f;--pink:#c2ff9a;--purple:#79df52;--green:#a4ff91}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,rgba(3,7,5,.68),rgba(3,7,5,.90)),url('club-bg.png') center top/cover fixed no-repeat,var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
-body:before{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 50% 12%,rgba(55,255,90,.16),transparent 42%),linear-gradient(90deg,rgba(0,0,0,.24),transparent 45%,rgba(0,0,0,.24))}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,rgba(24,92,35,.24),transparent 42%),radial-gradient(ellipse at 12% 55%,rgba(15,90,38,.13),transparent 34%),radial-gradient(ellipse at 88% 45%,rgba(15,90,38,.13),transparent 34%),linear-gradient(180deg,#080d0a 0%,#050806 100%);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+body:before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse at 50% 12%,rgba(55,255,90,.16),transparent 42%),linear-gradient(90deg,rgba(0,0,0,.24),transparent 45%,rgba(0,0,0,.24))}
+body:after{content:'';position:fixed;inset:-20%;pointer-events:none;z-index:0;opacity:.38;mix-blend-mode:screen;filter:blur(1px);background:linear-gradient(112deg,transparent 0 43%,rgba(93,255,74,.0) 43.3%,rgba(93,255,74,.42) 43.42%,rgba(93,255,74,.03) 43.58%,transparent 44%),linear-gradient(68deg,transparent 0 61%,rgba(93,255,74,.0) 61.2%,rgba(93,255,74,.30) 61.34%,rgba(93,255,74,.02) 61.5%,transparent 62%),linear-gradient(101deg,transparent 0 23%,rgba(93,255,74,.0) 23.2%,rgba(93,255,74,.20) 23.34%,rgba(93,255,74,.02) 23.5%,transparent 24%)}
 header{height:78px;border-bottom:1px solid #24402c;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,5vw,70px);position:sticky;top:0;background:rgba(3,8,5,.82);backdrop-filter:blur(18px);z-index:5;box-shadow:0 8px 35px #0008}
 .logo{font-weight:950;letter-spacing:1.5px;font-size:19px}.logo span{color:var(--cyan)}.tag{font-size:10px;color:var(--muted);letter-spacing:2px;margin-top:-3px}
 .actions{display:flex;gap:10px;align-items:center}.coffee,.paypal{color:#111;text-decoration:none;font-weight:850;padding:10px 14px;border-radius:9px;font-size:12px;letter-spacing:.3px}.coffee{background:#ffdd65}.paypal{background:#54a9ff}
-main{max-width:1120px;margin:0 auto;padding:52px 22px 80px}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:3px;font-weight:800}.hero h1{font-size:clamp(36px,6vw,66px);line-height:.98;letter-spacing:-2.8px;margin:12px 0 16px}.hero h1 em{font-style:normal;color:var(--cyan);text-shadow:0 0 28px #54f4e866}.hero p{color:var(--muted);max-width:690px;margin:0 0 32px}.layout{display:grid;grid-template-columns:1.03fr .97fr;gap:18px}.panel{background:linear-gradient(145deg,rgba(9,17,12,.94),rgba(5,10,8,.95));border:1px solid #31543a;border-radius:16px;padding:22px;box-shadow:0 18px 60px #0009,0 0 30px #4cff3210;backdrop-filter:blur(10px)}.panel h2{font-size:14px;letter-spacing:1.2px;text-transform:uppercase;margin:0 0 18px}.drop{border:1px dashed #555d78;background:#0b0d16;border-radius:13px;padding:28px 18px;text-align:center;cursor:pointer;transition:.2s}.drop:hover,.drop.drag{border-color:var(--cyan);background:#102012}.drop strong{display:block;font-size:16px;margin:9px 0 3px}.drop small,.hint{color:var(--muted);font-size:12px}.uploadicon{font-size:30px;color:var(--cyan)}input[type=file]{display:none}.track{display:none;margin-top:16px;padding:12px;background:#0b0d16;border:1px solid var(--line);border-radius:11px}.trackname{font-weight:750;overflow-wrap:anywhere}.track audio{width:100%;margin-top:10px;height:34px}.wave{height:65px;width:100%;display:block;margin-top:12px}
+main{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:52px 22px 80px}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:3px;font-weight:800}.hero h1{font-size:clamp(36px,6vw,66px);line-height:.98;letter-spacing:-2.8px;margin:12px 0 16px}.hero h1 em{font-style:normal;color:var(--cyan);text-shadow:0 0 28px #54f4e866}.hero p{color:var(--muted);max-width:690px;margin:0 0 32px}.layout{display:grid;grid-template-columns:1.03fr .97fr;gap:18px}.panel{background:linear-gradient(145deg,rgba(9,17,12,.94),rgba(5,10,8,.95));border:1px solid #31543a;border-radius:16px;padding:22px;box-shadow:0 18px 60px #0009,0 0 30px #4cff3210;backdrop-filter:blur(10px)}.panel h2{font-size:14px;letter-spacing:1.2px;text-transform:uppercase;margin:0 0 18px}.drop{border:1px dashed #555d78;background:#0b0d16;border-radius:13px;padding:28px 18px;text-align:center;cursor:pointer;transition:.2s}.drop:hover,.drop.drag{border-color:var(--cyan);background:#102012}.drop strong{display:block;font-size:16px;margin:9px 0 3px}.drop small,.hint{color:var(--muted);font-size:12px}.uploadicon{font-size:30px;color:var(--cyan)}input[type=file]{display:none}.track{display:none;margin-top:16px;padding:12px;background:#0b0d16;border:1px solid var(--line);border-radius:11px}.trackname{font-weight:750;overflow-wrap:anywhere}.track audio{width:100%;margin-top:10px;height:34px}.wave{height:65px;width:100%;display:block;margin-top:12px}
 .fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:17px}.field.full{grid-column:1/-1}label{display:block;font-size:11px;color:#b9bfd2;font-weight:750;letter-spacing:.7px;text-transform:uppercase;margin-bottom:6px}input[type=text],select,textarea{width:100%;background:#0b0d16;border:1px solid #30364b;color:var(--text);padding:11px 12px;border-radius:8px;font:inherit;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--cyan)}
-.localnote{font-size:11px;color:#b8d7b4;background:rgba(35,90,35,.18);border:1px solid #36543a;border-radius:9px;padding:10px 12px;margin:0 0 14px}.resultgrid{display:grid;grid-template-columns:1fr;gap:14px}.resultcard{background:rgba(3,8,5,.72);border:1px solid #36543a;border-radius:13px;padding:15px}.resultcard h3{margin:0 0 10px;font-size:12px;letter-spacing:1.4px;color:#a8ff86;text-transform:uppercase}.analysisbox{background:#0b130d;border:1px solid #2c4931;border-radius:10px;padding:13px;margin:12px 0;color:#d4e5d4;font-size:12px;line-height:1.65}.mini-status{font-size:12px;color:#b8d7b4;margin:8px 0;min-height:18px}textarea{min-height:84px;resize:vertical}.btn{border:0;border-radius:9px;padding:12px 16px;font-weight:850;cursor:pointer;transition:.2s}.primary{background:linear-gradient(100deg,#74ff42,#c5ff8b);color:#071105}.secondary{background:#24283a;color:var(--text);border:1px solid #3b4056}.btn:hover{transform:translateY(-1px);filter:brightness(1.08)}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}.analyze{width:100%;margin-top:17px}.status{font-size:12px;color:var(--muted);margin-top:10px;min-height:18px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:16px}.metric{background:#0b0d16;border:1px solid var(--line);padding:12px;border-radius:10px}.metric b{display:block;font-size:22px;color:var(--cyan)}.metric span{font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+.localnote{font-size:11px;color:#b8d7b4;background:rgba(35,90,35,.18);border:1px solid #36543a;border-radius:9px;padding:10px 12px;margin:0 0 14px}.resultgrid{display:grid;grid-template-columns:1fr;gap:14px}.resultcard{background:rgba(3,8,5,.72);border:1px solid #36543a;border-radius:13px;padding:15px}.resultcard h3{margin:0 0 10px;font-size:12px;letter-spacing:1.4px;color:#a8ff86;text-transform:uppercase}.analysisbox{background:#0b130d;border:1px solid #2c4931;border-radius:10px;padding:13px;margin:12px 0;color:#d4e5d4;font-size:12px;line-height:1.65}.analysisbox strong{color:#a8ff86}.energyline{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:10px}.energysegment{background:#101a12;border:1px solid #2c4931;border-radius:8px;padding:8px 6px;text-align:center}.energysegment b{display:block;color:var(--cyan);font-size:15px}.energysegment span{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}.variation{margin-top:12px}.variation .promptbox{min-height:100px}.subhead{font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:#a8ff86;margin:14px 0 6px}.mini-status{font-size:12px;color:#b8d7b4;margin:8px 0;min-height:18px}textarea{min-height:84px;resize:vertical}.btn{border:0;border-radius:9px;padding:12px 16px;font-weight:850;cursor:pointer;transition:.2s}.primary{background:linear-gradient(100deg,#74ff42,#c5ff8b);color:#071105}.secondary{background:#24283a;color:var(--text);border:1px solid #3b4056}.btn:hover{transform:translateY(-1px);filter:brightness(1.08)}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}.analyze{width:100%;margin-top:17px}.status{font-size:12px;color:var(--muted);margin-top:10px;min-height:18px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:16px}.metric{background:#0b0d16;border:1px solid var(--line);padding:12px;border-radius:10px}.metric b{display:block;font-size:22px;color:var(--cyan)}.metric span{font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
 .output{margin-top:18px}.outputhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.outputhead h2{margin:0}.promptbox{background:rgba(2,7,4,.86);border:1px solid #36543a;border-radius:11px;padding:16px;min-height:155px;white-space:pre-wrap;color:#e5f5e5;font-size:13px;line-height:1.7}.prompttools{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}.mini{font-size:11px;padding:9px 12px}.notice{font-size:11px;color:var(--muted);border-left:2px solid var(--purple);padding-left:10px;margin-top:14px}.footer{margin-top:34px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:11px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media(max-width:780px){.layout{grid-template-columns:1fr}.hero h1{letter-spacing:-1.7px}header{padding:0 14px}.logo{font-size:15px}.coffee,.paypal{padding:9px 10px;font-size:10px}.panel{padding:17px}}
 @media(max-width:430px){.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.actions{gap:6px}.tag{font-size:8px}}
@@ -31,7 +32,7 @@ main{max-width:1120px;margin:0 auto;padding:52px 22px 80px}.eyebrow{color:var(--
  <section class="hero">
   <div class="eyebrow">YOUR TRACK. DECODED.</div>
   <h1>Turn sound into<br><em>SUNO PROMPTS.</em></h1>
-  <p>Lade einen Track hoch und analysiere seine Audio-Merkmale direkt in deinem Browser – ganz ohne API-Key, Anmeldung oder Cloud-Upload. SUNO//FORGE erstellt daraus zwei getrennte Suno-Prompts: einen für Style und Produktion und einen für Vocals.</p>
+  <p>Lade einen Track hoch und analysiere seine messbaren Audio-Merkmale direkt in deinem Browser – ganz ohne API-Key, Anmeldung oder Cloud-Upload. SUNO//FORGE trennt technische Messwerte von kreativen Einschätzungen und erstellt einen Style-Hauptprompt, zwei Varianten sowie einen separaten Vocal-Prompt.</p>
  </section>
  <div class="layout">
   <section class="panel">
@@ -54,24 +55,18 @@ main{max-width:1120px;margin:0 auto;padding:52px 22px 80px}.eyebrow{color:var(--
     <div class="field full"><label for="instruments">Instrumente / Sound-Details</label><input id="instruments" type="text" placeholder="z. B. warm analog synths, distorted guitars, punchy drums"></div>
     <div class="field full"><label for="notes">Weitere Wünsche</label><textarea id="notes" placeholder="z. B. großer Refrain, trockene Drums, breite Gitarren, organischer Mix …"></textarea></div>
    </div>
-   <button class="btn primary analyze" id="analyze" disabled>✦ TRACK LOKAL ANALYSIEREN & SUNO PROMPTS ERSTELLEN</button>
+   <button class="btn primary analyze" id="analyze" disabled>✦ SUNO-PROMPTS ERSTELLEN</button>
    <div class="status" id="status">Bitte zuerst eine Audiodatei auswählen.</div>
-   <div class="metrics">
-    <div class="metric"><b id="bpm">—</b><span>BPM · Schätzung</span></div>
-    <div class="metric"><b id="key">—</b><span>Key · Schätzung</span></div>
-    <div class="metric"><b id="energyMetric">—</b><span>Energy</span></div>
-   </div>
   </section>
   <section class="panel">
-   <h2><span style="color:var(--pink)">02 /</span> Sound analysis & Suno output</h2>
-   <div class="mini-status" id="aiStatus">Warte auf deine Audiodatei.</div>
-   <div class="analysisbox" id="analysisSummary">Die lokale Audioanalyse und deine Prompt-Empfehlungen erscheinen hier. Instrumente und Gesang werden nicht zuverlässig automatisch erkannt.</div>
+   <h2><span style="color:var(--pink)">02 /</span> Suno Prompts</h2>
    <div class="resultgrid">
-    <div class="resultcard"><h3>01 · Style Prompt</h3><div class="promptbox" id="stylePrompt">Dein Suno Style Prompt erscheint nach der lokalen Analyse.</div><div class="prompttools"><button class="btn primary mini" id="copyStyle" disabled>⧉ Style kopieren</button></div></div>
-    <div class="resultcard"><h3>02 · Vocal Prompt</h3><div class="promptbox" id="vocalPrompt">Dein separater Vocal Prompt erscheint nach der lokalen Analyse.</div><div class="prompttools"><button class="btn primary mini" id="copyVocal" disabled>⧉ Vocals kopieren</button></div></div>
+    <div class="resultcard"><h3>01 · Style Prompt · Hauptversion</h3><div class="promptbox" id="stylePrompt">Style Prompt erscheint hier.</div><div class="prompttools"><button class="btn primary mini" id="copyStyle" disabled>⧉ Hauptprompt kopieren</button></div></div>
+    <div class="resultcard variation"><h3>02 · Style Variation A · nah am Original</h3><div class="promptbox" id="stylePromptA">Wird nach der Analyse erstellt.</div><div class="prompttools"><button class="btn secondary mini" id="copyStyleA" disabled>⧉ Variation A kopieren</button></div></div>
+    <div class="resultcard variation"><h3>03 · Style Variation B · alternative Produktion</h3><div class="promptbox" id="stylePromptB">Wird nach der Analyse erstellt.</div><div class="prompttools"><button class="btn secondary mini" id="copyStyleB" disabled>⧉ Variation B kopieren</button></div></div>
+    <div class="resultcard"><h3>04 · Vocal Prompt</h3><div class="promptbox" id="vocalPrompt">Vocal Prompt erscheint hier.</div><div class="prompttools"><button class="btn primary mini" id="copyVocal" disabled>⧉ Vocals kopieren</button></div></div>
    </div>
-   <div class="prompttools"><button class="btn secondary mini" id="download" disabled>↓ Beide Prompts als TXT exportieren</button></div>
-   <div class="notice">Die Analyse läuft vollständig lokal. BPM, Tonart, Energie und Klanghelligkeit sind algorithmische Schätzungen. Genre, Instrumente und Vocal-Charakter lassen sich ohne KI nicht verlässlich aus jedem Track erkennen – ergänze diese Angaben oben für passendere Prompts. Suno-Prompts sind kreative Interpretationen, keine exakte Kopie.</div>
+   <div class="prompttools"><button class="btn secondary mini" id="download" disabled>↓ Alle Prompts als TXT exportieren</button></div>
    <div style="margin-top:24px;padding-top:18px;border-top:1px solid var(--line)">
     <div class="eyebrow">CREATOR SUPPORTED</div>
     <h2 style="margin:8px 0">Free forever. Made for music makers.</h2>
@@ -98,9 +93,9 @@ async function loadFile(f){
  if(!f.type.startsWith('audio/')&&!f.name.toLowerCase().endsWith('.mp3')){setStatus('Bitte eine MP3- oder Audiodatei auswählen.');return}
  fileName=f.name; $('trackname').textContent=f.name; $('track').style.display='block';
  audio.src=URL.createObjectURL(f); analyzeBtn.disabled=false; analysisDone=false;
- $('analysisSummary').textContent='Datei geladen. Starte die lokale Analyse.';$('stylePrompt').textContent='Wartet auf lokale Analyse.';$('vocalPrompt').textContent='Wartet auf lokale Analyse.';
- setStatus('Audio geladen · bereit für die lokale Analyse.'); $('bpm').textContent='—';$('key').textContent='—';$('energyMetric').textContent='—';
- try{const ctx=new (window.AudioContext||window.webkitAudioContext)();const arr=await f.arrayBuffer();audioBuffer=await ctx.decodeAudioData(arr);ctx.close();drawWave(audioBuffer);setStatus('Audio geladen · '+Math.round(audioBuffer.duration)+' Sekunden · bereit für lokale Analyse.')}catch(err){audioBuffer=null;setStatus('Audio konnte nicht dekodiert werden. Bitte eine gültige MP3-Datei versuchen.');analyzeBtn.disabled=true}
+ $('stylePrompt').textContent='Wartet auf Audioanalyse.';$('stylePromptA').textContent='Wartet auf lokale Analyse.';$('stylePromptB').textContent='Wartet auf lokale Analyse.';$('vocalPrompt').textContent='Wartet auf lokale Analyse.';['copyStyle','copyStyleA','copyStyleB','copyVocal','download'].forEach(id=>$(id).disabled=true);
+ setStatus('Audio bereit.'); 
+ try{const ctx=new (window.AudioContext||window.webkitAudioContext)();const arr=await f.arrayBuffer();audioBuffer=await ctx.decodeAudioData(arr);ctx.close();drawWave(audioBuffer);setStatus('Audio bereit.')}catch(err){audioBuffer=null;setStatus('Audio konnte nicht dekodiert werden. Bitte eine gültige MP3-Datei versuchen.');analyzeBtn.disabled=true}
 }
 function setStatus(s){$('status').textContent=s}
 function drawWave(buf){
@@ -146,59 +141,45 @@ function analyze(buf){
   if(score>bestKey){bestKey=score;keyName=names[root]+' '+mode}
  }
  const avgZcr=zcr.reduce((a,b)=>a+b,0)/Math.max(1,zcr.length);
- const brightness=avgZcr>.16?'bright':avgZcr<.055?'dark':'balanced';
- return {bpm:bpm||'—',key:Math.max(...chroma)>0?keyName:'Unclear',energy:normalized,duration,brightness};
-}
-function describeSound(m){
- const tempo=m.bpm==='—'?0:Number(m.bpm),energy=Number(m.energy)||0,bright=m.brightness||'balanced';
- let groove=tempo===0?'an unclassified tempo':tempo<85?'a slow, laid-back pulse':tempo<110?'a relaxed mid-tempo groove':'a steady rhythmic pulse';
- if(tempo>=85&&tempo<110)groove='a relaxed mid-tempo groove';
- if(tempo>=110&&tempo<128)groove='a steady danceable groove';
- if(tempo>=128&&tempo<150)groove='a driving, upbeat club pulse';
- if(tempo>=150)groove='a fast, high-intensity rhythmic drive';
- const intensity=energy<22?'low and restrained':energy<48?'moderate and controlled':energy<72?'energetic and forward-moving':'high-energy and intense';
- const texture=bright==='bright'?'bright, crisp upper-frequency character':bright==='dark'?'dark, warm and low-frequency-weighted character':'balanced tonal brightness';
- let suggestions=[];
- if(tempo>=122&&energy>=55)suggestions.push('electronic dance / club direction');
- if(tempo>=90&&tempo<122)suggestions.push('mid-tempo pop, hip-hop or electronic direction');
- if(tempo<90)suggestions.push('downtempo, ballad or laid-back direction');
- if(bright==='bright')suggestions.push('crisp, bright production');
- if(bright==='dark')suggestions.push('warm, deep production');
- return {tempo:groove,intensity,texture,suggestions:suggestions.join(', ')||'style guided by your genre selection'};
+ const brightness=avgZcr>.16?'high zero-crossing rate':avgZcr<.055?'low zero-crossing rate':'moderate zero-crossing rate';
+ const energySections=Array.from({length:5},(_,i)=>{const from=Math.floor(energies.length*i/5),to=Math.max(from+1,Math.floor(energies.length*(i+1)/5)),part=energies.slice(from,to);return Math.round((part.reduce((a,b)=>a+b,0)/Math.max(1,part.length))*100)});
+ return {bpm:bpm||'—',key:Math.max(...chroma)>0?keyName:'Unclear',energy:normalized,duration,brightness,energySections};
 }
 function runLocalAnalysis(){
- if(!audioBuffer){setAIStatus('Bitte zuerst eine Audiodatei auswählen.');return}
- analyzeBtn.disabled=true;setAIStatus('Analysiere Audio-Merkmale lokal im Browser …');
+ if(!audioBuffer){setStatus('Bitte zuerst eine Audiodatei auswählen.');return}
+ analyzeBtn.disabled=true;setStatus('Erstelle Suno-Prompts …');
  try{
-  const m=analyze(audioBuffer);window.lastMetrics=m;
-  $('bpm').textContent=m.bpm;$('key').textContent=m.key;$('energyMetric').textContent=m.energy+'/100';
-  const desc=describeSound(m),genre=$('genre').value.trim(),vocal=$('vocals').value,mood=$('mood').value.trim(),energy=$('energy').value,instruments=$('instruments').value.trim(),notes=$('notes').value.trim();
-  const genreText=genre||desc.suggestions;
-  const moodText=mood||'mood matching the reference audio';
-  const instrumentText=instruments||'instrumentation guided by the selected genre; avoid inventing specific instruments';
-  const analysis=`LOKALE AUDIOANALYSE\n\nGeschätztes Tempo: ${m.bpm} BPM (${desc.tempo}).\nGeschätzte Tonart: ${m.key}.\nEnergie: ${m.energy}/100 (${desc.intensity}).\nKlangcharakter: ${desc.texture}.\nDauer: ${Math.round(m.duration)} Sekunden.\n\nStil-Hinweis: ${genreText}.\nInstrumente: ${instruments||'nicht zuverlässig automatisch erkennbar – bitte bei Bedarf ergänzen'}.\nVocals: ${vocal}.\n\nHinweis: Diese Analyse misst technische Audio-Merkmale. Genre, konkrete Instrumente und tatsächliche Gesangseigenschaften werden nicht wie bei einer semantischen KI erkannt.`;
-  const style=`${genreText}; ${desc.tempo}, approximately ${m.bpm} BPM; ${desc.intensity}; ${desc.texture}; ${instrumentText}; ${moodText}; polished, coherent arrangement, intentional dynamics, clear mix and defined low end. ${energy}. ${notes}`.replace(/\s+/g,' ').trim();
+  const m=analyze(audioBuffer);
+  const genre=$('genre').value.trim(),vocal=$('vocals').value,mood=$('mood').value.trim(),energyChoice=$('energy').value,instruments=$('instruments').value.trim(),notes=$('notes').value.trim();
+  const parts=[genre, m.bpm!=='—'?`approximately ${m.bpm} BPM`: '', m.key!=='Unclear'?`${m.key}`:'', mood, instruments, energyChoice!=='Match the original energy'?energyChoice:'', notes].filter(Boolean);
+  const common=parts.join(', ');
+  const style=[common, 'polished professional production, clear mix, defined low end, balanced dynamics, cohesive arrangement'].filter(Boolean).join(', ');
+  const styleA=[common, 'stay close to the reference track, preserve its overall feel, pacing and dynamics, faithful arrangement and production'].filter(Boolean).join(', ');
+  const styleB=[common, 'modern alternative production, wide stereo image, crisp separation, punchy low end, polished mix, dynamic contrast'].filter(Boolean).join(', ');
   let vocalPrompt;
   if(vocal.startsWith('Instrumental'))vocalPrompt='Instrumental track, no lead vocals, no backing vocals, no choir, no spoken words. Let the instrumental arrangement carry the emotion.';
   else if(vocal==='Male lead vocal')vocalPrompt='Male lead vocal, expressive and emotionally convincing delivery, natural phrasing, controlled dynamics, clear diction, tasteful doubles and harmonies only where they support the chorus.';
   else if(vocal==='Female lead vocal')vocalPrompt='Female lead vocal, expressive and emotionally convincing delivery, natural phrasing, controlled dynamics, clear diction, tasteful doubles and harmonies only where they support the chorus.';
-  else if(vocal==='Duet / layered vocals')vocalPrompt='Layered duet vocals with complementary voices, clear lead interplay, expressive phrasing, carefully arranged harmonies and selective doubles; avoid overcrowding the mix.';
+  else if(vocal==='Duet / layered vocals')vocalPrompt='Layered duet vocals, complementary voices, clear lead interplay, expressive phrasing, carefully arranged harmonies and selective doubles; avoid overcrowding the mix.';
   else if(vocal==='Choir / atmospheric vocals')vocalPrompt='Atmospheric choir and layered vocal textures, spacious harmonies, emotional sustained phrases, subtle human imperfections and a cinematic sense of depth.';
-  else vocalPrompt='Match the vocal approach selected by the user. Preserve the intended vocal presence, expressive phrasing and emotional intensity; use natural-sounding delivery, tasteful harmonies and restrained vocal effects.';
-  vocalPrompt+=` Mood: ${moodText}. Energy: ${energy}. ${notes}`;
-  $('analysisSummary').textContent=analysis;$('stylePrompt').textContent=style;$('vocalPrompt').textContent=vocalPrompt;
-  $('copyStyle').disabled=false;$('copyVocal').disabled=false;$('download').disabled=false;
-  window.localAnalysisResult={analysis,style_prompt:style,vocal_prompt:vocalPrompt};
-  setAIStatus('Lokale Analyse abgeschlossen · Style und Vocal Prompt wurden getrennt erstellt.');
- }catch(err){setAIStatus('Analyse fehlgeschlagen: '+err.message)}
+  else vocalPrompt='Match the reference vocal style, phrasing, tone, dynamics and emotional delivery.';
+  vocalPrompt+=[mood, energyChoice!=='Match the original energy'?energyChoice:'', notes].filter(Boolean).join(', ');
+
+  $('stylePrompt').textContent=style;$('stylePromptA').textContent=styleA;$('stylePromptB').textContent=styleB;$('vocalPrompt').textContent=vocalPrompt;
+  ['copyStyle','copyStyleA','copyStyleB','copyVocal','download'].forEach(id=>$(id).disabled=false);
+  window.localAnalysisResult={style_prompt:style,style_variation_a:styleA,style_variation_b:styleB,vocal_prompt:vocalPrompt};
+  setStatus('Suno-Prompts erstellt.');
+ }catch(err){setStatus('Analyse fehlgeschlagen: '+err.message)}
  finally{analyzeBtn.disabled=false}
 }
-function copyText(id,btn){navigator.clipboard.writeText($(id).textContent).then(()=>{const old=btn.textContent;btn.textContent='✓ Kopiert';setTimeout(()=>btn.textContent=old,1400)}).catch(()=>setAIStatus('Kopieren nicht verfügbar – bitte den Text markieren.'))}
+function copyText(id,btn){navigator.clipboard.writeText($(id).textContent).then(()=>{const old=btn.textContent;btn.textContent='✓ Kopiert';setTimeout(()=>btn.textContent=old,1400)}).catch(()=>setStatus('Kopieren nicht verfügbar – bitte den Text markieren.'))}
 $('copyStyle').addEventListener('click',e=>copyText('stylePrompt',e.currentTarget));
+$('copyStyleA').addEventListener('click',e=>copyText('stylePromptA',e.currentTarget));
+$('copyStyleB').addEventListener('click',e=>copyText('stylePromptB',e.currentTarget));
 $('copyVocal').addEventListener('click',e=>copyText('vocalPrompt',e.currentTarget));
-$('download').addEventListener('click',()=>{const content=`SUNO//FORGE — LOCAL SOUND ANALYSIS\n\nANALYSIS\n${$('analysisSummary').textContent}\n\nSTYLE PROMPT\n${$('stylePrompt').textContent}\n\nVOCAL PROMPT\n${$('vocalPrompt').textContent}\n`;const blob=new Blob([content],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='sunoforge-'+(fileName.replace(/\.[^.]+$/,'')||'track')+'-prompts.txt';a.click();URL.revokeObjectURL(url)});
+$('download').addEventListener('click',()=>{const content=`STYLE PROMPT\n${$('stylePrompt').textContent}\n\nSTYLE VARIATION A\n${$('stylePromptA').textContent}\n\nSTYLE VARIATION B\n${$('stylePromptB').textContent}\n\nVOCAL PROMPT\n${$('vocalPrompt').textContent}\n`;const blob=new Blob([content],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='sunoforge-'+(fileName.replace(/\.[^.]+$/,'')||'track')+'-prompts.txt';a.click();URL.revokeObjectURL(url)});
 analyzeBtn.addEventListener('click',runLocalAnalysis);
-['genre','vocals','mood','energy','instruments','notes'].forEach(id=>$(id).addEventListener('input',()=>{if(window.localAnalysisResult)setAIStatus('Einstellungen geändert – starte die lokale Analyse erneut, um die Prompts anzupassen.')}));
+['genre','vocals','mood','energy','instruments','notes'].forEach(id=>$(id).addEventListener('input',()=>{if(window.localAnalysisResult)setStatus('Einstellungen geändert – Prompts neu erstellen.')}));
 </script>
 </body>
 </html>
